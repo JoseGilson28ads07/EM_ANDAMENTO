@@ -14,9 +14,7 @@ button,input{font:inherit}
 /* IMAGENS RESPONSIVAS (regra base, vale para TODAS as <img>):
    max-width:100% faz a imagem nunca ultrapassar a largura do elemento pai;
    height:auto mantém a proporção original quando ela é reduzida (não deforma);
-   display:block tira o espacinho que o navegador deixa embaixo de imagens "inline".
-   Imagens que precisam PREENCHER uma área fixa (cards, hero) têm regras próprias
-   mais abaixo, usando object-fit. */
+ */
 img{max-width:100%;height:auto;display:block}
 
 /* ===== 2. VARIÁVEIS (paleta e medidas: altere só aqui) ===== */
@@ -32,10 +30,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* ===== 3. BASE ===== */
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-/* TEXTO E ROLAGEM SEGUROS EM TELAS PEQUENAS:
-   overflow-wrap:break-word quebra palavras muito longas em vez de deixá-las sair do card/da tela
-   (é herdado por todo o site). overflow-x:clip é só uma rede de segurança contra rolagem
-   horizontal acidental; diferente de "hidden", não quebra o header sticky. */
+/* TEXTO E ROLAGEM SEGUROS EM TELAS PEQUENAS: */
 body{font-family:var(--fonte);background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-wrap:break-word;overflow-x:clip}
 .container{width:min(1150px,100% - 40px);margin-inline:auto}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
@@ -55,7 +50,7 @@ h1,h2,h3{line-height:1.1;text-transform:uppercase;letter-spacing:.02em}
 .menu .btn-login{margin-left:10px;justify-content:center;background:var(--accent);color:#fff;border-radius:6px}
 .menu .btn-login::after{display:none}
 .menu .btn-login:hover{background:var(--accent-dark)}
-/* Link ativo: a seção clicada vira :target e o body:has() destaca o link correspondente (sem JavaScript) */
+/* Link ativo: a seção clicada vira :target e o body:has() destaca o link correspondente  */
 body:not(:has(:target)) .menu a[href="#inicio"],
 body:has(#f1:target) .menu a[href="#f1"],body:has(#carros:target) .menu a[href="#carros"],
 body:has(#pilotos:target) .menu a[href="#pilotos"],body:has(#equipes:target) .menu a[href="#equipes"],
@@ -64,7 +59,6 @@ body:has(#pistas:target) .menu a[href="#pistas"],body:has(#calendario:target) .m
 
 /* ===== 5. HERO ===== */
 .hero{position:relative;isolation:isolate;overflow:hidden;min-height:88vh;padding:80px 0 40px;display:flex;flex-direction:column;justify-content:space-between}
-/* Imagem: troque o caminho em --img no HTML. Sem imagem, aparece o degradê de fundo. */
 .hero-bg{position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,var(--bg-primary) 18%,rgba(10,10,12,.55) 65%,rgba(10,10,12,.8)),
   linear-gradient(0deg,var(--bg-primary),transparent 45%),
@@ -73,16 +67,7 @@ body:has(#pistas:target) .menu a[href="#pistas"],body:has(#calendario:target) .m
 /* Brilho vermelho: 360px no desktop, mas nunca maior que 80% da largura da tela (não fica gigante no celular) */
 .hero-bg::before{content:"";position:absolute;right:6%;top:15%;width:min(360px,80vw);height:min(360px,80vw);background:radial-gradient(circle,rgba(225,6,0,.3),transparent 65%)}
 .hero-bg::after{content:"";position:absolute;right:-10%;top:0;bottom:0;width:45%;transform:skewX(-12deg);background:repeating-linear-gradient(115deg,transparent 0 22px,rgba(255,255,255,.04) 22px 24px)}
-/* IMAGEM PRINCIPAL DO HERO (no HTML ela é uma <img class="hero-bg">):
-   Uma <img> não estica só com "inset:0" (ela ficaria no tamanho natural) e não desenha
-   ::before/::after, nem mostra o degradê do background por cima da foto. Por isso:
-   1) width/height:100% + object-fit:cover → a foto cobre TODA a área do hero em qualquer tela,
-      sem deformar (o excesso é cortado, de forma centralizada). Para escolher qual parte da foto
-      aparece no celular, mude o object-position (ex.: 70% center).
-   2) z-index:-2 → a foto fica atrás das camadas de degradê, brilho e listras abaixo.
-   3) .hero::before e .hero::after (z-index:-1) reproduzem o MESMO efeito visual de .hero-bg
-      (degradê escuro, brilho vermelho e listras), só que por cima da foto.
-   4) O background da própria <img> só aparece se a foto falhar ao carregar (fundo reserva). */
+
 img.hero-bg{z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;background:radial-gradient(circle at 75% 35%,#3a1412,var(--bg-secondary) 55%,var(--bg-primary))}
 img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita brilho/listras duplicados */
 .hero:has(>img.hero-bg)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -125,9 +110,7 @@ img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita 
 .section-head p{max-width:60ch;margin-top:12px;color:var(--text-secondary)}
 /* GRID RESPONSIVO DOS CARDS (carros, pilotos, equipes, circuitos):
    repeat(auto-fit, minmax(min(100%,250px), 1fr)) → cada coluna tem no mínimo 250px e divide o espaço
-   que sobrar. O navegador calcula sozinho quantas colunas cabem (4 → 3 → 2 → 1 conforme a tela encolhe),
-   sem precisar de media query. O min(100%,250px) impede que, em telas mais estreitas que 250px,
-   a coluna passe da largura disponível. */
+   que sobrar. */
 .grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 /* Sobre a F1: texto à esquerda, cards com hierarquia à direita */
 .sobre{display:grid;grid-template-columns:1fr 1.3fr;gap:50px;align-items:start}
@@ -152,21 +135,14 @@ img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita 
 .tag{font-size:.75rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-text)}
 .link-seta{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;padding-top:10px;font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:color var(--ease),letter-spacing var(--ease)}
 .link-seta:hover{color:var(--accent-text);letter-spacing:.14em}
-/* Área de imagem: a foto entra pela variável --img; sem foto, aparece o degradê com o texto de data-label */
+
 .media{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/10;background:linear-gradient(135deg,#2a2a33,#0f0f13)}
 .media::before{content:"";position:absolute;inset:0;z-index:1;background:var(--img,none) center/cover;transition:transform .6s ease}
-/* Texto de reserva (data-label): 2.4rem no desktop, menor em telas estreitas para palavras longas (ex.: INTERLAGOS) não serem cortadas */
 .media::after{content:attr(data-label);position:absolute;inset:0;z-index:0;display:grid;place-items:center;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;font-style:italic;color:rgba(255,255,255,.12)}
 .card:hover .media::before{transform:scale(1.06)}
 /* IMAGENS DOS CARDS (carros, pilotos, circuitos) — a regra principal da responsividade das fotos:
    a <img> vira uma camada que preenche 100% da caixa .media (que tem proporção fixa por aspect-ratio).
-   • position:absolute + inset:0 + width/height:100% → a foto tem sempre o tamanho exato da caixa;
-     imagem maior, menor, larga ou alta nunca estoura o card nem deixa vãos. Basta trocar o arquivo,
-     sem mexer em tamanho no HTML;
-   • object-fit:cover → mantém a proporção original (não deforma) e corta só o excesso;
-   • z-index:1 → fica por cima do texto de reserva (data-label) e por baixo do número do piloto
-     (.driver-num, z-index:2), então nada de texto fica coberto indevidamente;
-   • o zoom no hover repete o efeito que já existia em .media::before. */
+ */
 .media>img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
 .card:hover .media>img{transform:scale(1.06)}
 .dados{margin-top:10px;border-top:1px solid var(--border)}
@@ -176,16 +152,14 @@ img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita 
 
 /* ===== 9. CARROS ===== */
 /* IMAGENS DOS CARROS: caixa 4:3. O cover preenche todo o quadro, mesmo com foto muito larga ou alta.
-   Se usar um PNG de carro recortado (sem fundo) e não quiser cortar nada, troque para object-fit:contain. */
+ */
 .media--car{aspect-ratio:4/3}
 .media--car>img{object-fit:cover}
 .car-pilotos{color:var(--text-primary)!important;font-weight:600}
 
 /* ===== 10. PILOTOS ===== */
-/* IMAGENS DOS PILOTOS: caixa vertical 4:5. object-position:center top ancora a foto no topo; assim,
-   quando o enquadramento precisa cortar algo, o corte é na parte de baixo e o rosto continua visível.
-   max-height evita foto altíssima quando o card ocupa a tela toda (celular grande/tablet em 1 coluna);
-   no desktop esse limite nunca é atingido, então o visual não muda. */
+/* IMAGENS DOS PILOTOS: caixa vertical 4:5. object-position:center top ancora a foto no topo.
+ */
 .media--driver{aspect-ratio:4/5;max-height:520px}
 .media--driver>img{object-position:center top}
 .driver-num{position:absolute;right:14px;bottom:-4px;z-index:2;font-size:6rem;font-weight:900;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4)}
@@ -193,9 +167,6 @@ img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita 
 
 /* ===== 11. EQUIPES ===== */
 .team-logo{position:relative;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(135deg,#22222a,#121216);border-bottom:1px solid var(--border)}
-/* LOGOS DAS EQUIPES: a imagem preenche 100% da caixa .team-logo (sem margem). A caixa é quadrada (aspect-ratio:1/1)
-   e object-fit:cover mantém a proporção e corta só o excesso, centralizado. Logos em retrato perdem um pouco
-   de cima e de baixo; para mostrar a imagem inteira (com sobras nas laterais), troque cover por contain. */
 .team-logo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center}
 .team-logo span{font-size:2.2rem;font-weight:900;font-style:italic;letter-spacing:.08em;color:var(--metal)}
 
@@ -204,18 +175,13 @@ img.hero-bg::before,img.hero-bg::after{display:none} /* se a foto falhar, evita 
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;background:var(--bg-card);border:1px solid var(--border);border-radius:999px;font-size:.85rem;font-weight:600;transition:background var(--ease),border-color var(--ease)}
 .chips a:hover{background:var(--accent);border-color:var(--accent)}
 .circuit:target{border-color:var(--accent)}
-/* IMAGENS DOS CIRCUITOS: usam a caixa 16:10 padrão de .media. O cover preenche o quadro com a foto da pista
-   mesmo que ela seja panorâmica, quadrada ou vertical, sem deformar. */
 .circuit .media>img{object-fit:cover;object-position:center}
 .ficha{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;padding:12px 0;border-block:1px solid var(--border)}
 .ficha strong{display:block;font-size:1.8rem;font-weight:900;font-style:italic;line-height:1}
 .ficha span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
 .circuit .btn{align-self:flex-start;margin-top:auto}
 
-/* ===== 12b. TRAÇADO DO CIRCUITO (sem JavaScript) =====
-   O botão "Ver circuito" leva para #tracado-nome. Enquanto não for o alvo, a janela fica com display:none;
-   quando vira :target ela aparece.
-   Dentro da janela, a imagem do traçado é uma tag <img class="pista"> (object-fit:contain mostra a imagem inteira, sem cortar). */
+/* ===== 12b. TRAÇADO DO CIRCUITO =====*/
 .tracado{display:none;position:fixed;inset:0;z-index:100;place-items:center;padding:20px}
 .tracado:target{display:grid}
 body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquanto a janela está aberta */
@@ -245,12 +211,7 @@ body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquant
 .corrida--breve .status{border-color:var(--metal);color:var(--metal)}
 
 /* ===== 14. FORMULÁRIOS (login e cadastro) ===== */
-/* FORMULÁRIOS RESPONSIVOS (login e cadastro):
-   • .auth centraliza o cartão; minmax(0,1fr) garante que a coluna nunca seja maior que a tela;
-   • min-height:100dvh (com 100vh de reserva) acompanha a altura REAL do celular, já descontando a barra
-     do navegador, evitando rolagem desnecessária;
-   • .form-card usa width:min(100%,430px): até 430px no desktop e 100% do espaço disponível no celular;
-   • os inputs têm width:100% e box-sizing:border-box (reset), então nunca passam do cartão. */
+/* FORMULÁRIOS RESPONSIVOS (login e cadastro)*/
 .auth{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100vh;min-height:100dvh;padding:24px;
   background:radial-gradient(circle at 80% 10%,rgba(225,6,0,.25),transparent 45%),repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.03) 40px 42px),var(--bg-primary)}
 .form-card{width:min(100%,430px);padding:36px 32px;background:rgba(24,24,29,.94);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);animation:entrada .7s ease both}
@@ -296,21 +257,15 @@ body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquant
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:850px){
-  /* Menu hambúrguer sem JavaScript: checkbox marcado (:checked) = menu aberto */
   .menu-toggle{display:block;position:absolute;width:1px;height:1px;opacity:0}
   .menu-toggle:focus-visible+.menu-btn{outline:3px solid var(--accent-text)}
   .menu-btn{display:block;margin-left:auto;padding:2px 12px;border:2px solid var(--metal);border-radius:6px;font-size:1.4rem;cursor:pointer}
-  /* max-height + overflow-y:auto: se o celular estiver deitado (tela baixa), o menu aberto ganha rolagem
-     própria em vez de ficar cortado embaixo. 66px = altura do header (64px + 2px de borda). */
   .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;padding:16px 20px;background:rgba(10,10,12,.97);border-bottom:2px solid var(--accent-dark);max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);overflow-y:auto}
   .menu-toggle:checked~nav .menu{display:flex}
   .menu .btn-login{margin:8px 0 0;text-align:center}
-  /* TABLET EM PÉ: espaçamentos verticais intermediários entre o desktop (90px) e o celular (64px). */
   .section{padding:76px 0}
   .section-head{margin-bottom:32px}
   .sobre{gap:36px}
-  /* CALENDÁRIO NO TABLET: cada corrida vira 2 linhas (GP e circuito em cima; data e status embaixo),
-     então nenhuma coluna fica espremida e não há rolagem horizontal. minmax(0,1fr) deixa o texto quebrar. */
   .corrida{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:14px 18px}
   .corrida .num{grid-row:span 2;font-size:1.7rem}
   .corrida .data{grid-column:2}
@@ -328,8 +283,6 @@ body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquant
   .footer-grid{grid-template-columns:1fr}
   .form-card{padding:28px 20px}
 }
-/* CELULAR (até 480px): margens laterais um pouco menores (20px → 16px) para os cards e imagens
-   aproveitarem mais a largura, e seções mais compactas para não haver "tela vazia" ao rolar. */
 @media(max-width:480px){
   .container{width:min(1150px,100% - 32px)}
   .section{padding:56px 0}
@@ -337,8 +290,6 @@ body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquant
   .hero{padding:48px 0 32px}
   .stats{margin-top:40px}
 }
-/* CELULAR PEQUENO (até 360px, ex.: iPhone SE): evita texto cortado em títulos e formulários.
-   O título do hero encolhe só abaixo de 360px (12vw), sem mudar nada nos celulares maiores. */
 @media(max-width:360px){
   .hero h1{font-size:clamp(2.2rem,12vw,2.6rem)}
   .eyebrow{letter-spacing:.2em}
@@ -347,7 +298,6 @@ body:has(.tracado:target){overflow:hidden} /* trava a rolagem da página enquant
   .form-card{padding:24px 16px}
   .form-card h1{font-size:1.6rem}
 }
-/* Respeita quem prefere menos animações */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
@@ -371,11 +321,8 @@ body:has(#equipes .card:target) .menu a[href="#equipes"],
 body:has(#pistas .card:target) .menu a[href="#pistas"],
 body:has(.tracado:target) .menu a[href="#pistas"]{color:var(--text-primary);box-shadow:inset 0 -2px 0 var(--accent)}
 
-/* A1b. Página atual (Admin) destacada no menu */
 .menu a[aria-current="page"]{color:var(--text-primary);box-shadow:inset 0 -2px 0 var(--accent)}
 
-/* A2. Entre 851px e 1000px o logo + 8 itens de menu não cabem em uma linha.
-       Aperta o espaçamento nessa faixa (confira no DevTools se ainda sobra algo). */
 @media(min-width:851px) and (max-width:1100px){
   .menu{gap:0}
   .menu a{padding:8px 8px;font-size:.78rem;letter-spacing:.05em}
@@ -388,12 +335,10 @@ body:has(.tracado:target) .menu a[href="#pistas"]{color:var(--text-primary);box-
 html{scrollbar-color:var(--accent) var(--bg-primary)}
 ::selection{background:var(--accent);color:#fff}
 
-/* Numeração automática das seções (01, 02, 03...) com contador CSS: nada a mudar no HTML */
 main{counter-reset:secao}
 .section-head h2{counter-increment:secao}
 .section-head h2::before{content:counter(secao,decimal-leading-zero);display:block;margin-bottom:8px;font-size:.8rem;font-weight:700;font-style:normal;letter-spacing:.35em;color:var(--accent-text)}
 
-/* Seções alternadas: faixa de bandeira quadriculada no topo e na base + textura de linhas finas */
 .section--alt{
   background-color:var(--bg-secondary);
   background-image:
@@ -415,13 +360,11 @@ main{counter-reset:secao}
 @keyframes header-rolagem{to{background:rgba(10,10,12,.97);box-shadow:0 8px 24px rgba(0,0,0,.5)}}
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
-    /* O header escurece e ganha sombra nos primeiros 160px de rolagem */
     .site-header{animation:header-rolagem linear both;animation-timeline:scroll(root);animation-range:0 160px}
     /* Barra vermelha de progresso de leitura na base do header */
     .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;animation:progresso linear both;animation-timeline:scroll(root)}
   }
 }
-/* Menu hambúrguer: vira "✕" quando aberto, desce com animação e tem itens maiores para o toque */
 @keyframes menu-desce{from{opacity:0;transform:translateY(-8px)}}
 @media(max-width:850px){
   .menu-toggle:checked+.menu-btn{font-size:0;border-color:var(--accent);background:rgba(225,6,0,.15)}
@@ -433,7 +376,6 @@ main{counter-reset:secao}
 }
 
 /* ===== D. HERO ===== */
-/* Usa a propriedade "translate" (e não "transform") para não brigar com os efeitos de hover */
 @keyframes sobe{from{opacity:0;translate:0 28px}}
 @keyframes zoom-lento{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media (prefers-reduced-motion:no-preference){
@@ -449,15 +391,12 @@ main{counter-reset:secao}
 }
 .stats li{background:linear-gradient(180deg,rgba(30,30,36,.9),rgba(17,17,21,.9))}
 
-/* Botão principal com cantos cortados (estilo "peça de carro"). O foco do teclado precisa de
-   clip-path:none, senão o contorno de foco seria cortado. */
 .btn-primary{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .btn-primary:focus-visible{clip-path:none}
 .btn:active{transform:translateY(0) scale(.98)}
 
 /* ===== E. CARDS ===== */
 .card{background:linear-gradient(180deg,#1c1c22,var(--bg-card))}
-/* Faixa no topo do card: usa a cor da equipe (--team) quando existir; senão fica invisível */
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:3;background:var(--team,transparent)}
 .card::after{background:var(--team,var(--accent))}
 .card:hover,.card:focus-within{border-color:var(--team,var(--accent-dark))}
@@ -469,7 +408,6 @@ main{counter-reset:secao}
 /* Marcador inclinado antes de cada .tag */
 .tag::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--team,var(--accent));transform:skewX(-20deg)}
 .driver-num{-webkit-text-stroke-color:color-mix(in srgb,var(--team,#fff) 60%,transparent)}
-/* Atalhos: seta que anda no hover */
 .atalho strong::after{content:"→";display:inline-block;margin-left:.4em;transition:transform var(--ease)}
 .atalho:hover strong::after{transform:translateX(5px)}
 
@@ -522,14 +460,7 @@ body:has(#suzuka:target) .chips a[href="#suzuka"]{background:var(--accent);borde
 .campo input:focus{background:#0e0e12}
 /* Campo preenchido corretamente fica verde (o inválido já fica laranja no style.css) */
 .campo input:not(:placeholder-shown):valid:not(:focus){border-color:#3ddc84}
-/* OPCIONAL: foto atrás do formulário (ajuste o caminho da imagem)
-.auth{background:linear-gradient(rgba(10,10,12,.88),rgba(10,10,12,.88)),url("IMAGENS/hero.jpg") center/cover} */
 
-/* ===== J. ANIMAÇÕES AO ROLAR (sem JavaScript) =====
-   Os elementos aparecem enquanto entram na tela. Troca o efeito de "carregar a página" das
-   seções (que acontecia fora da tela e ninguém via) por um efeito que acompanha a rolagem.
-   Anima "translate" e "opacity", nunca "transform", para o hover dos cards continuar funcionando.
-   Não animar o .section inteiro: ele contém as janelas de traçado (position:fixed). */
 @keyframes revela{from{opacity:0;translate:0 36px}}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
@@ -539,7 +470,6 @@ body:has(#suzuka:target) .chips a[href="#suzuka"]{background:var(--accent);borde
 }
 
 /* ===== K. TOQUE E TRANSIÇÃO ENTRE PÁGINAS ===== */
-/* No celular o hover "gruda" depois do toque; aqui ele é desligado em telas sem mouse */
 @media (hover:none){
   .card:hover,.atalho:hover,.corrida:hover,.info:hover{transform:none}
   .card:hover .media>img{transform:none}
@@ -551,9 +481,7 @@ body:has(#suzuka:target) .chips a[href="#suzuka"]{background:var(--accent);borde
 }
 
 /* =====================================================
-   18. FILTROS, CLASSIFICAÇÃO E ACORDEÕES (sem JavaScript)
-   Rádios escondidos + labels: o navegador guarda a escolha (:checked) e o :has() mostra ou esconde itens.
-   (Trazido da pasta EM_ANDAMENTO e vestido com o estilo da FORMULA_1.)
+   18. FILTROS, CLASSIFICAÇÃO E ACORDEÕES 
    ===================================================== */
 .filtros{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .filtros input{position:absolute;width:1px;height:1px;opacity:0}
@@ -564,7 +492,6 @@ body:has(#suzuka:target) .chips a[href="#suzuka"]{background:var(--accent);borde
 .caixa-destaque{display:grid;gap:4px;margin-bottom:24px;padding:20px 24px;background:linear-gradient(90deg,#2a1010,var(--bg-card));border:1px solid var(--accent-dark);border-left:4px solid var(--accent);border-radius:var(--radius)}
 .caixa-destaque strong{font-size:clamp(1.3rem,4vw,2rem);font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.1}
 .caixa-destaque p{color:var(--text-secondary);font-size:.95rem}
-/* Campeão mundial: foto (<img> dentro de .media) à esquerda e dados à direita; em telas estreitas a foto vai para cima */
 .campeao{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center}
 .campeao-foto{border-radius:calc(var(--radius) - 4px);border:1px solid var(--border)}
 .campeao-info{display:grid;gap:4px;min-width:0}
@@ -628,11 +555,9 @@ body:has(#suzuka:target) .chips a[href="#suzuka"]{background:var(--accent);borde
    ===================================================== */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
-/* Ícones das redes (imagens em IMAGENS/ICONES_REDES): pequenos, alinhados ao texto do link */
 .icone{flex:none;width:1.15em;height:1.15em;object-fit:contain}
 .footer-grid .rede{display:inline-flex;align-items:center;gap:8px}
 
-/* Página Admin: mesmo cartão escuro dos formulários, com campos lado a lado no desktop */
 .admin-painel{padding:28px;background:linear-gradient(180deg,#1c1c22,var(--bg-card));border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow)}
 .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
 .admin-form .campo{margin-top:0}

@@ -52,7 +52,6 @@
     </div>
   </div>
   <div class="container">
-    <!-- Números: 1950 é histórico; equipes e pilotos são do grid 2026. Confira em formula1.com antes de atualizar -->
     <ul class="stats" aria-label="A F1 em números">
       <li><strong>1950</strong><span>Ano de fundação</span></li>
       <li><strong>20+</strong><span>Grandes Prêmios por ano</span></li>
@@ -91,7 +90,7 @@
     </div>
   </div>
 
-  <!-- Acordeões nativos (details/summary): abrem e fecham sem JavaScript -->
+  <!-- Acordeões nativos (details/summary) -->
   <div class="container acordeao">
     <details><summary>Como é um fim de semana de GP</summary><div class="conteudo"><p>Na sexta há treinos livres. No sábado, mais um treino livre e a classificação, que define o grid. No domingo acontece a corrida.</p><p>Em seis fins de semana de 2026 há também uma corrida curta no sábado, a sprint: China, Miami, Canadá, Grã-Bretanha, Países Baixos e Singapura.</p></div></details>
     <details><summary>Como funciona a pontuação</summary><div class="conteudo"><p>1º lugar: 25 pontos; 2º: 18; 3º: 15; 4º: 12; 5º: 10; 6º: 8; 7º: 6; 8º: 4; 9º: 2; 10º: 1 ponto.</p><p>Sprint: os oito primeiros pontuam, com 8, 7, 6, 5, 4, 3, 2 e 1 pontos.</p></div></details>
@@ -110,7 +109,6 @@
     </div>
     <div class="grid">
       <article class="card team-ferrari">
-        <!-- data-label aparece enquanto não houver foto; a foto entra pela tag <img> -->
         <div class="media media--car" data-label="SF-26"><img src="./IMAGENS/CARROS/LF-26.jpg" alt="Carro Ferrari SF-26" loading="lazy"></div>
         <div class="card-body">
           <p class="tag">Ferrari · 2026</p><h3>SF-26</h3>
@@ -137,7 +135,6 @@
           <a href="#mercedes" class="link-seta">Ver detalhes →</a>
         </div>
       </article>
-      <!-- Red Bull: salve a foto do carro em IMAGENS/CARROS/RB22.jpg (ou ajuste o src abaixo) -->
       <article class="card team-redbull">
         <div class="media media--car" data-label="RB22"><img src="./IMAGENS/CARROS/RB22.webp" alt="Carro Red Bull Racing RB22" loading="lazy"></div>
         <div class="card-body">
@@ -177,10 +174,10 @@
       </article>
     </div>
 
-    <!-- CLASSIFICAÇÃO 2026: abas e filtro por equipe sem JavaScript (rádios + :has no CSS) -->
+    <!-- CLASSIFICAÇÃO 2026 -->
     <div class="classif" id="classificacao">
       <h3 class="classif-titulo">Classificação 2026 após o GP do Brasil</h3>
-      <!-- CAMPEÃO MUNDIAL: para trocar a foto, salve a imagem em IMAGENS/PILOTOS/ e ajuste o src (o alt descreve a foto para leitores de tela) -->
+      <!-- CAMPEÃO MUNDIAL -->
       <div class="caixa-destaque campeao">
         <div class="media media--driver campeao-foto" data-label="KA"><img src="./IMAGENS/PILOTOS/CAMPEÃO.jpg" alt="Foto de Kimi Antonelli, campeão mundial de 2026" loading="lazy"></div>
         <div class="campeao-info">
@@ -260,7 +257,6 @@
       <p>As 11 equipes do grid 2026: pilotos, carro e sede.</p>
     </div>
     <div class="grid">
-      <!-- Logos: IMAGENS/MONTADORA/. As equipes sem logo mostram o nome no lugar; para trocar, use <img> como nos cards acima -->
       <article class="card team-ferrari" id="ferrari">
         <div class="team-logo"><img src="./IMAGENS/MONTADORA/SCUDERIA-FERRARI-F1-TEAM.jpg" alt="Logo da Ferrari" loading="lazy"></div>
         <div class="card-body"><h3>Scuderia Ferrari</h3>
@@ -362,8 +358,7 @@
       </article>
     </div>
 
-    <!-- TRAÇADOS o botão "Ver circuito" aponta para o id da janela e o CSS usa :target para abrir.
-         A imagem do traçado entra pela tag <img> -->
+    <!-- TRAÇADOS o botão "Ver circuito" aponta para o id da janela e o CSS usa :target para abrir. -->
     <div class="tracado" id="tracado-interlagos" role="dialog" aria-labelledby="tracado-interlagos-titulo">
       <a href="#interlagos" class="tracado-fundo" aria-label="Fechar traçado"></a>
       <div class="tracado-caixa">
@@ -416,12 +411,11 @@
       <p>23 etapas em 2026, de Melbourne a Abu Dhabi. Confirme mudanças em formula1.com.</p>
     </div>
     <div class="cal">
-      <div class="caixa-destaque"><span class="tag">Próxima corrida</span><strong>GP de Las Vegas</strong><p>Las Vegas Strip Circuit, 21 de novembro de 2026.</p></div>
-      <!-- Filtro sem JavaScript: o rádio marcado (:checked) faz o CSS esconder as corridas que não combinam -->
+      <div class="caixa-destaque"><span class="tag">Próxima corrida</span><strong>GP do Catar</strong><p>Lusail International Circuit, 29 de novembro de 2026.</p></div>
       <div class="filtros" role="radiogroup" aria-label="Filtrar corridas">
         <input type="radio" name="f-cal" id="c-todas" checked><label for="c-todas">Todas (23)</label>
-        <input type="radio" name="f-cal" id="c-real"><label for="c-real">Realizadas (20)</label>
-        <input type="radio" name="f-cal" id="c-prox"><label for="c-prox">Restantes (3)</label>
+        <input type="radio" name="f-cal" id="c-real"><label for="c-real">Realizadas (21)</label>
+        <input type="radio" name="f-cal" id="c-prox"><label for="c-prox">Restantes (2)</label>
       </div>
       <ol class="calendario">
       <li class="corrida corrida--realizada"><span class="num">01</span>
@@ -504,20 +498,20 @@
         <div><h3>GP do Brasil</h3><p>Brasil</p></div>
         <div><h3>Interlagos</h3><p>São Paulo</p></div>
         <span class="data">08 nov</span><span class="status">Realizada</span></li>
-      <li class="corrida corrida--proxima"><span class="num">21</span>
+      <li class="corrida corrida--realizada"><span class="num">21</span>
         <div><h3>GP de Las Vegas</h3><p>Estados Unidos</p></div>
         <div><h3>Las Vegas Strip Circuit</h3><p>Las Vegas</p></div>
-        <span class="data">21 nov</span><span class="status">Próxima</span></li>
-      <li class="corrida corrida--breve"><span class="num">22</span>
+        <span class="data">21 nov</span><span class="status">Realizada</span></li>
+      <li class="corrida corrida--proxima"><span class="num">22</span>
         <div><h3>GP do Catar</h3><p>Catar</p></div>
         <div><h3>Lusail International Circuit</h3><p>Lusail</p></div>
-        <span class="data">29 nov</span><span class="status">Em breve</span></li>
+        <span class="data">29 nov</span><span class="status">Próxima</span></li>
       <li class="corrida corrida--breve"><span class="num">23</span>
         <div><h3>GP de Abu Dhabi</h3><p>Emirados Árabes Unidos</p></div>
         <div><h3>Yas Marina</h3><p>Abu Dhabi</p></div>
         <span class="data">06 dez</span><span class="status">Em breve</span></li>
       </ol>
-      <p class="nota">Bahrein e Arábia Saudita (abril) foram cancelados; o GP do Bahrein foi disputado em Sepang. Dados conferidos em 19/11/2026.</p>
+      <p class="nota">Bahrein e Arábia Saudita (abril) foram cancelados; o GP do Bahrein foi disputado em Sepang. Dados conferidos em 29/11/2026.</p>
     </div>
   </div>
 </section>
@@ -538,7 +532,6 @@
         <li><a href="https://www.tiktok.com/@f1" class="rede" target="_blank" rel="noopener" aria-label="TikTok da F1"><img class="icone" src="./IMAGENS/ICONES_REDES/TIKTOK.png" alt="" aria-hidden="true">TikTok</a></li>
       </ul></div>
     <div><h2>Informações</h2>
-      <!-- TROQUE URL_DO_CURRICULO pelo link do currículo -->
       <ul><li>Projeto acadêmico</li><li>ADS</li><li>Web Front End</li><li>Desenvolvido por: JOSE GILSON CAVALCANTE FILHO</li><li><a href="URL_DO_CURRICULO" target="_blank" rel="noopener">Currículo</a></li></ul></div>
   </div>
   <div class="container"><p class="footer-fim">© 2026 Pit Lane F1. Projeto acadêmico.</p></div>
